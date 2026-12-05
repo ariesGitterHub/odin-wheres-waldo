@@ -13,3 +13,53 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+// Each
+model Session {
+  // Id
+  id            String    @id @default(uuid())
+  // Start time
+  startedAt  DateTime  @default(now())
+  // End time
+  finishedAt DateTime?
+  // Duration between
+  durationMs Int?
+
+  @@map("session")
+}
+
+model Target {
+  // Id
+  id            String    @id @default(uuid())
+  // Target name
+  targetName String
+  // Movie initials
+  movie String
+  // Map location
+  mapLocation String
+  // Level
+  level Int
+  // Coords
+    xMin        Int
+    yMin        Int
+    xMax        Int
+    yMax        Int
+
+
+  @@map("target")
+}
+
+model User {
+  // Id
+  id            String    @id @default(uuid())
+  // Grabs session Id if, and only if game is completed and User clicks to add their name and time to the leaderboard
+  sessionId String    @map("user_id")
+  // User choses name
+  displayName String?
+  // Time duration from session
+  displayTime String
+
+  @@map("users")
+}
+
+
