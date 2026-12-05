@@ -11,7 +11,7 @@ function App() {
 
   return (
     <>
-      <header className='flex-row-left'>
+      <header className='flex-row-left sticky-header'>
         <img
           id="walrus-man-icon"
           src={walrusMan}

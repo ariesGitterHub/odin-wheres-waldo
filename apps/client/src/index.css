@@ -35,3 +35,11 @@
   justify-content: start;
 }
 
+.sticky-header {
+  position: sticky;
+  top: 0;
+  /* Below fixes the issue of trying to guess what the width should be in a sticky header */
+  width: auto;
+  backdrop-filter: blur(50px);
+}
+
