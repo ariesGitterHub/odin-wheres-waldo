@@ -6,17 +6,20 @@
 :root {
   /* colors */
   --black: #121213;
+  --black-trans: #12121384;
   --white: #ededdd;
   --gold: #ffc400;
   --green: #73ff00;
   --red: #ff1900;
 
   /* fonts */
-  --font-button:"Lucida Sans";
-  --font-star-wars: "Star Jedi", "", "Lucida Sans Regular", "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
-  --font-text: sans-serif;
+  --font-button: "Lucida Sans";
+  --font-star-wars:
+    "Star Jedi", "", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  --font-text: Arial, Helvetica, sans-serif;
 
-    /*** Transition when increasing screen size and elements grow via @media below */
+  /*** Transition when increasing screen size and elements grow via @media below */
   transition: ease all 0.5s;
 
   @media (min-width: 100px) {
@@ -48,13 +51,14 @@
 * {
   box-sizing: border-box;
 }
-h1, h2, button {
-margin: 0;
-padding: 0;
+h1,
+h2,
+button {
+  margin: 0;
+  padding: 0;
 }
 
 /* Buttons */
-
 button {
   height: fit-content;
   width: fit-content;
@@ -83,26 +87,29 @@ button:active {
   text-transform: uppercase;
 }
 
-.leaderboard-button {
-  /* height: 2rem; */
-  /* width: 2rem; */
+.leaderboard-button, .close-modal-button {
   height: fit-content;
   width: fit-content;
-  /* background-color: var(--black); */
   border: 2px solid var(--white);
-  /* border: none; */
   border-radius: 50%;
-  /* color: var(--white); */
-  /* font-size: 1rem; */
-  /* margin-left: 0.25rem; */
-  /* padding: 0.125rem; */
+  color: var(--red);
 }
 
+.close-modal-button {
+  background-color: var(--black);
+  font-size: 1rem;
+  padding: 0 0.25rem;
+}
 
-
+/* .close-modal-button {
+  height: fit-content;
+  width: fit-content;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  color: var(--red);
+} */
 
 /* Flex-box */
-
 .flex-col-start {
   display: flex;
   flex-direction: column;
@@ -122,11 +129,74 @@ button:active {
   justify-content: space-between;
 }
 
-.sticky-header {
-  position: sticky;
+/* Modal */
+.modal-overlay {
+  position: fixed;
   top: 0;
-  /* Below fixes the issue of trying to guess what the width should be in a sticky header */
-  width: auto;
-  backdrop-filter: blur(80px);
+  left: 0;
+  /* right: 0;
+  bottom: 0; */
+  width: 100%; /* Full width of screen */
+  height: 100%; /* Full height of screen*/
+  /* Hidden by default */
+  /* display: none;  */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* backdrop-filter: blur(5px); */
+  background-color: var(--black-trans);
+  overflow: auto; /* Enable scroll if needed */
+  z-index: 1000;
+}
+
+.modal {
+  height: fit-content;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  /* flex-wrap: wrap; */
+  justify-content: center;
+  align-items: center;
+  background-color: var(--black);
+  border-radius: 0.125rem;
+  box-shadow: 0 1px 100px 25px var(--white);
+  color: var(--gold);
+  margin: 1rem;
+  padding: 1rem;
+  text-align: left;
+}
+
+.modal-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.modal h1 {
+  font-family: var(--font-star-wars);
+  font-size: 1rem;
+}
+
+.modal-content {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 0.5rem;
+  font-family: var(--font-text);
+  font-size: 1rem;
+}
+
+.modal-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  gap: 0.5rem;
+}
+
+.modal-list strong {
+  color: var(--red);
 }
 
