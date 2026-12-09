@@ -1,24 +1,15 @@
 // import { useState } from 'react'
-import walrusMan from './assets/favicon.svg'
 import whereIsTheMinifig from './assets/whereIsTheMinifig.jpg'
 import './App.css'
+import Header from './layout/Header';
+import Footer from './layout/Footer';
 
-function App() {
+export default function App() {
   // const [count, setCount] = useState(0)
-
-    const date = new Date();
-    const year = date.getFullYear();
 
   return (
     <>
-      <header className='flex-row-left sticky-header'>
-        <img
-          id="walrus-man-icon"
-          src={walrusMan}
-          alt="Walrus Man minifig icon"
-        />        
-        <h1>Where's Walrus Man?</h1>
-      </header>
+      <Header />
       <main>
         <div id="game-board-container">
           <img
@@ -28,9 +19,8 @@ function App() {
           />
         </div>
       </main>
-      <footer>Mad Muffin Man Design © {year}</footer>
+      <Footer />
     </>
   );
 }
 
-export default App

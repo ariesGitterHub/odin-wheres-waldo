@@ -1,22 +1,38 @@
+@font-face {
+  font-family: "Star Jedi";
+  src: url("../public/fonts/Starjedi.ttf") format("truetype");
+}
+
 :root {
   /* colors */
   --black: #121213;
   --white: #ededdd;
-  --gold: #e0c83e;
+  --gold: #ffc400;
+  --green: #73ff00;
+  --red: #ff1900;
 
   /* fonts */
-  --font-spec: verdana;
+  --font-button:"Lucida Sans";
+  --font-star-wars: "Star Jedi", "", "Lucida Sans Regular", "Lucida Grande", "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
   --font-text: sans-serif;
 
     /*** Transition when increasing screen size and elements grow via @media below */
   transition: ease all 0.5s;
 
+  @media (min-width: 100px) {
+    font-size: 8px;
+  }
+
+  @media (min-width: 200px) {
+    font-size: 10px;
+  }
+
   @media (min-width: 340px) {
-    font-size: 16px;
+    font-size: 12px;
   }
 
   @media (min-width: 512px) {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   @media (min-width: 1024px) {
@@ -24,15 +40,86 @@
   }
 
   @media (min-width: 2048px) {
-    font-size: 28px;
+    font-size: 30px;
   }
 }
 
-.flex-row-left {
+/* Presets and resets */
+* {
+  box-sizing: border-box;
+}
+h1, h2, button {
+margin: 0;
+padding: 0;
+}
+
+/* Buttons */
+
+button {
+  height: fit-content;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button:hover {
+  transform: scale(1.125);
+}
+
+button:active {
+  transform: scale(0.875);
+}
+
+.start-button {
+  background-color: var(--black);
+  border: 2px solid var(--white);
+  border-radius: 0.125rem;
+  color: var(--white);
+  font-family: var(--font-button);
+  font-size: 1rem;
+  margin: 0;
+  padding: 0.125rem 0.25rem;
+  text-transform: uppercase;
+}
+
+.leaderboard-button {
+  /* height: 2rem; */
+  /* width: 2rem; */
+  height: fit-content;
+  width: fit-content;
+  /* background-color: var(--black); */
+  border: 2px solid var(--white);
+  /* border: none; */
+  border-radius: 50%;
+  /* color: var(--white); */
+  /* font-size: 1rem; */
+  /* margin-left: 0.25rem; */
+  /* padding: 0.125rem; */
+}
+
+
+
+
+/* Flex-box */
+
+.flex-col-start {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: start;
+}
+
+.flex-row-default {
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: start;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.flex-jc-between {
+  justify-content: space-between;
 }
 
 .sticky-header {
@@ -40,6 +127,6 @@
   top: 0;
   /* Below fixes the issue of trying to guess what the width should be in a sticky header */
   width: auto;
-  backdrop-filter: blur(50px);
+  backdrop-filter: blur(80px);
 }
 
