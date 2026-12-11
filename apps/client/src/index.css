@@ -65,6 +65,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
 }
 
 button:hover {
@@ -87,27 +88,13 @@ button:active {
   text-transform: uppercase;
 }
 
-.leaderboard-button, .close-modal-button {
+.bonus-round-button, .leaderboard-button, .close-modal-button {
   height: fit-content;
   width: fit-content;
   border: 2px solid var(--white);
   border-radius: 50%;
-  color: var(--red);
+  /* color: var(--red); */
 }
-
-.close-modal-button {
-  background-color: var(--black);
-  font-size: 1rem;
-  padding: 0 0.25rem;
-}
-
-/* .close-modal-button {
-  height: fit-content;
-  width: fit-content;
-  border: 2px solid var(--white);
-  border-radius: 50%;
-  color: var(--red);
-} */
 
 /* Flex-box */
 .flex-col-start {
@@ -178,7 +165,7 @@ button:active {
   font-size: 1rem;
 }
 
-.modal-content {
+.modal-directions, .modal-leaderboard {
   width: 100%;
   display: flex;
   align-items: center;
@@ -191,12 +178,22 @@ button:active {
 .modal-list {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: start;
   justify-content: start;
   gap: 0.5rem;
+  padding-left: 1.5rem;
+  text-align: left;
 }
 
 .modal-list strong {
   color: var(--red);
 }
 
+.modal-buttons {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}

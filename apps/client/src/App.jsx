@@ -11,17 +11,37 @@ export default function App() {
   const [showModal, setShowModal] = useState({
     show: false,
     // type: null,
-    // heading: "",
+    heading: "",
     // message: "",
   });  
 
-function handleOpenModal() {
+function handleStartButton() {
   // setShowModal(false);
-  setShowModal({ 
-    show: true, 
-    // type: null, 
-    // heading: "", 
-    // message: "" 
+  setShowModal({
+    show: true,
+    // type: null,
+    heading: "Game Directions",
+    // message: ""
+  });
+} 
+
+function handleLeaderboardButton() {
+  // setShowModal(false);
+  setShowModal({
+    show: true,
+    // type: null,
+    heading: "Leaderboard",
+    // message: ""
+  });
+} 
+
+function handleBonusRoundButton() {
+  // setShowModal(false);
+  setShowModal({
+    show: true,
+    // type: null,
+    heading: "Bonus Round!",
+    // message: ""
   });
 } 
 
@@ -30,15 +50,17 @@ function handleCloseModal() {
   setShowModal({ 
     show: false, 
     // type: null, 
-    // heading: "", 
+    heading: "", 
     // message: "" 
   });
 } 
 
   return (
     <>
-      <Header 
-        onOpen={handleOpenModal} 
+      <Header
+        onOpenStart={handleStartButton}
+        onOpenLeaderboard={handleLeaderboardButton}
+        onOpenBonusRound={handleBonusRoundButton}
       />
       {/* <Modal /> */}
       <main>
@@ -54,7 +76,7 @@ function handleCloseModal() {
       {showModal.show && (
         <Modal
           // type={showModal.type}
-          // heading={showModal.heading}
+          heading={showModal.heading}
           // message={showModal.message}
           // onReset={handleResetGame}
           onClose={handleCloseModal}

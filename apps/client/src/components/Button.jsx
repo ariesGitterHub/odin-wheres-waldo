@@ -1,15 +1,13 @@
-// import styles from "../styles/Button.module.css";
-
 export default function Button({
-  // variant = "default",
-  type,
+  type = "button",
+  className = "",
   children,
   ...rest
 }) {
   return (
     <button
       type={type}
-      // className={`${styles.button} ${styles[variant]}`}
+      className={className}
       {...rest}
     >
       {children}

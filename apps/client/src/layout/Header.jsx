@@ -3,15 +3,19 @@ import walrusMan from "../assets/favicon.svg";
 import starbird from "../assets/starbird.svg";
 // import Modal from "./Modal";
 
-export default function Header({onOpen}) {
+export default function Header({ onOpenBonusRound, onOpenStart, onOpenLeaderboard }) {
   return (
     <header className="flex-row-default flex-jc-between sticky-header">
       <div className="flex-row-default">
-        <img
-          className="walrus-man-icon"
-          src={walrusMan}
-          alt="Walrus Man minifig icon"
-        />
+        <Button 
+          className="bonus-round-button" 
+          onClick={onOpenBonusRound}>
+          <img
+            className="walrus-man-icon"
+            src={walrusMan}
+            alt="Walrus Man minifig icon"
+          />
+        </Button>
         <div className="flex-col-start">
           <h1 className="app-title">Where's Walrus Man?</h1>
           <h2 className="app-subtitle">
@@ -21,11 +25,11 @@ export default function Header({onOpen}) {
       </div>
       <div className="flex-row-default">
         {/* <button className="start-button">Start</button> */}
-        <Button className="start-button" onClick={onOpen}>
+        <Button className="start-button" onClick={onOpenStart}>
           Start
         </Button>
         {/* <button className="leaderboard-button"><img className="starbird-icon" src={starbird} alt="TODO" /></button> */}
-        <Button className="leaderboard-button">
+        <Button className="leaderboard-button" onClick={onOpenLeaderboard}>
           <img className="starbird-icon" src={starbird} alt="TODO" />
         </Button>
       </div>

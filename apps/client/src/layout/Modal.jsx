@@ -1,21 +1,11 @@
 import Button from "../components/Button";
+import close from "../assets/close.svg";
 
-export default function Modal({onClose}) {
-  return (
-    <div
-      className="modal-overlay"
-      // role="dialog"
-      // aria-modal="true"
-      // aria-labelledby="modal-heading"
-    >
-      <div className="modal">
-        <div className="modal-header">
-          <h1>Game Directions</h1>
-          <Button className="close-modal-button" onClick={onClose}>
-            ✖
-          </Button>
-        </div>
-        <div className="modal-content">
+function modalContentAndButtons(heading) {
+  if (heading === "Game Directions") {
+    return (
+      <>
+        <div className="modal-directions">
           <ol className="modal-list">
             <li>
               Search the Game Board picture to find the Lego mini-fig of{" "}
@@ -27,23 +17,78 @@ export default function Modal({onClose}) {
               other Star Wars characters that need to be found.{" "}
             </li>
             <li>
-              Find all the characters to see if your time is fast enough to
+              Find all the characters and see if your time is fast enough to
               qualify for the leaderboard of the 10 best times!
             </li>
             <li>
-              Click <strong>Start Game</strong> below to begin, or{" "}
-              <strong>Quit Game</strong> above to end the game at any time.
+              Click <strong>Start Game Session</strong> below to begin, or{" "}
+              <strong>Quit</strong> above to end the game at any time.
             </li>
           </ol>
         </div>
+        <div className="modal-buttons">
+          <Button className="start-button">Start Game Session</Button>
+        </div>
+      </>
+    );
+  } else if (heading === "Bonus Round!") {
+    return (
+      <>
+        <div className="modal-directions">
+          <ol className="modal-list">
+            <li>
+              Congratulations on finding the hidden bonus round! Find all 13{" "}
+              <em>Kyber Crystal</em> bricks and see if you are fast
+              enough to make the cut.
+            </li>
+            <li>
+              TODO - add db API call and list top 3 times below.
+            </li>
+            <li>
+              TODO - include a pic of a kyber brick (make the svg) above or
+              below somewhere
+            </li>
+          </ol>
+        </div>
+        <div className="modal-buttons">
+          <Button className="start-button">Start Bonus Round</Button>
+        </div>
+      </>
+    );
+  } else if (heading === "Leaderboard") {
+    return (
+      <>
+        <div className="modal-leaderboard">
+          <p>TODO - API call to get top 5 times with player names</p>
+        </div>
+      </>
+    );
+  } else {
+    return (
+      <>
+        <p>"NO CONTENT"</p>
+      </>
+    );
+  }
+}
 
-        {/* <div className={styles.modalButtons}>
-          {type === "game-directions" ? (
-            <Button onClick={onClose}>Close Game Directions</Button>
-          ) : (
-            <Button onClick={onReset}>Reset Game</Button>
-          )}
-        </div> */}
+export default function Modal({ heading, onClose }) {
+  return (
+    <div
+      className="modal-overlay"
+      // role="dialog"
+      // aria-modal="true"
+      // aria-labelledby="modal-heading"
+    >
+      <div className="modal">
+        <div className="modal-header">
+          {/* <h1>Game Directions</h1> */}
+          <h1>{heading}</h1>
+          <Button className="close-modal-button" onClick={onClose}>
+            <img className="close-icon" src={close} alt="TODO" />
+          </Button>
+        </div>
+        {modalContentAndButtons(heading)}
       </div>
     </div>
   );
