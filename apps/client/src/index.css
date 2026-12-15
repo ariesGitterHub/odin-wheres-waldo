@@ -8,9 +8,12 @@
   --black: #121213;
   --black-trans: #12121384;
   --white: #ededdd;
-  --gold: #ffc400;
+  /* --gold: #ffc400; */
+  --gold: #FFCD00;
   --green: #73ff00;
-  --red: #ff1900;
+  --blue: #006CB7;
+  /* --red: #ff1900; */
+  --red: #E3000B;
 
   /* fonts */
   --font-button: "Lucida Sans";
@@ -53,6 +56,7 @@
 }
 h1,
 h2,
+p,
 button {
   margin: 0;
   padding: 0;

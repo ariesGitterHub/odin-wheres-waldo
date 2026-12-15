@@ -3,7 +3,7 @@ export default function Footer() {
   const year = date.getFullYear();
 
   return (
-      <footer>Mad Muffin Man Design © {year}</footer>
+      <footer className="star-wars-text">Mad Muffin Man Design © {year}</footer>
   );
 }
 

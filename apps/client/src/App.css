@@ -15,6 +15,11 @@ header, footer {
   font-weight: 800;
 }
 
+.star-wars-text {
+  font-family: var(--font-star-wars);
+  letter-spacing: 2px;
+}
+
 header {
   border-top: 10px solid var(--black);
   border-bottom: 10px solid var(--black);
@@ -32,13 +37,13 @@ header {
 }
 
 .app-title {
-  font-family: var(--font-star-wars);
+  /* font-family: var(--font-star-wars); */
   font-size: 1rem;
 }
 
 .app-subtitle {
-  font-family: var(--font-button);
-  font-size: 0.5rem;
+  /* font-family: var(--font-button); */
+  font-size: 0.55rem;
 }
 
 /* .walrus-man-icon {
@@ -49,6 +54,17 @@ header {
 .walrus-man-icon, .starbird-icon {
   height: 2rem;
   width: 2rem;
+}
+
+/* TODO - temporary */
+.mouse-coordinates {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: start;
+  color: var(--gold);
+  font-family: var(--font-text);
+  font-size: 0.75rem;
 }
 
 .close-icon {
