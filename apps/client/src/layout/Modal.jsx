@@ -83,8 +83,8 @@ export default function Modal({ heading, onClose }) {
       <div className="modal">
         <div className="modal-header">
           {/* <h1>Game Directions</h1> */}
-          <h1>{heading}</h1>
-          <Button className="close-modal-button" onClick={onClose}>
+          <h1 className="star-wars-text">{heading}</h1>
+          <Button className="close-button" onClick={onClose}>
             <img className="close-icon" src={close} alt="TODO" />
           </Button>
         </div>

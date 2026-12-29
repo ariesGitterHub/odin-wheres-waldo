@@ -9,11 +9,12 @@
   --black-trans: #12121384;
   --white: #ededdd;
   /* --gold: #ffc400; */
-  --gold: #FFCD00;
+  --gold: #ffcd00;
+  --gold-trans: #ffcd0080;
   --green: #73ff00;
-  --blue: #006CB7;
+  --blue: #006cb7;
   /* --red: #ff1900; */
-  --red: #E3000B;
+  --red: #e3000b;
 
   /* fonts */
   --font-button: "Lucida Sans";
@@ -92,7 +93,9 @@ button:active {
   text-transform: uppercase;
 }
 
-.bonus-round-button, .leaderboard-button, .close-modal-button {
+.bonus-round-button,
+.leaderboard-button,
+.close-button {
   height: fit-content;
   width: fit-content;
   border: 2px solid var(--white);
@@ -120,11 +123,28 @@ button:active {
   justify-content: space-between;
 }
 
-/* Modal */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
+/* Modal and Target*/
+
+.crosshairs {
+  height: 2rem;
+  width: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dotted var(--red);
+  border-radius: 50%;
+  color: var(--red);
+  background-color: var(--gold-trans);
+
+}
+
+.modal-overlay
+/* ,
+.target-overlay */
+ {
+  /* position: fixed; */
+  /* top: 0; */
+  /* left: 0; */
   /* right: 0;
   bottom: 0; */
   width: 100%; /* Full width of screen */
@@ -140,7 +160,26 @@ button:active {
   z-index: 1000;
 }
 
-.modal {
+.modal-overlay
+/* ,
+.target-overlay  */
+{
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+/* .modal-overlay, */
+/* .target-overlay {
+  position: fixed;
+  top: 350px;
+  left: -350px;
+} */
+
+.modal
+/* ,
+.target */
+{
   height: fit-content;
   max-width: 600px;
   display: flex;
@@ -150,26 +189,58 @@ button:active {
   align-items: center;
   background-color: var(--black);
   border-radius: 0.125rem;
-  box-shadow: 0 1px 100px 25px var(--white);
+  /* box-shadow: 0 1px 100px 25px var(--white); */
   color: var(--gold);
   margin: 1rem;
   padding: 1rem;
   text-align: left;
 }
 
-.modal-header {
+.modal {
+ box-shadow: 0 1px 100px 25px var(--white);
+}
+
+/* TODO - modify and delete what is not needed */
+.target {
+  /* position: fixed;
+  top: 500px;
+  left: 200px; */
+
+
+    height: fit-content;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  /* flex-wrap: wrap; */
+  justify-content: center;
+  align-items: center;
+  background-color: var(--black);
+    border: 2px solid var(--red);
+  border-radius: 0.125rem;
+  /* box-shadow: 0 1px 100px 25px var(--white); */
+  color: var(--gold);
+  /* margin: 1rem; */
+  margin: 0.5rem;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.modal-header,
+.target-header {
   width: 100%;
   display: flex;
   justify-content: space-between;
   gap: 1rem;
 }
 
-.modal h1 {
+.modal h1,
+.target h1 {
   font-family: var(--font-star-wars);
   font-size: 1rem;
 }
 
-.modal-directions, .modal-leaderboard {
+.modal-directions,
+.modal-leaderboard {
   width: 100%;
   display: flex;
   align-items: center;

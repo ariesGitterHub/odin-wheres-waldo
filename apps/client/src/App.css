@@ -56,7 +56,7 @@ header {
   width: 2rem;
 }
 
-/* TODO - temporary */
+/* TODO - this may be temporary */
 .mouse-coordinates {
   display: flex;
   flex-direction: column;
@@ -73,7 +73,7 @@ header {
 }
 
 footer {
-  font-family: var(--font-star-wars);
+  /* font-family: var(--font-star-wars); */
   font-size: 0.75rem;
   text-align: center;
 }

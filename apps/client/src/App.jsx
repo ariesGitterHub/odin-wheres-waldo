@@ -5,6 +5,7 @@ import "./App.css";
 import Header from "./layout/Header";
 import GameBoard from "./layout/GameBoard";
 import Modal from "./layout/Modal";
+import Target from "./layout/Target";
 import Footer from "./layout/Footer";
 
 export default function App() {
@@ -21,7 +22,15 @@ export default function App() {
     // message: "",
   });
 
+
+  // TODO - rename this
+  const [showTarget, setShowTarget] = useState({
+    show: false,
+    heading: "",
+  });
+
   const [coords, setCoords] = useState({ x: 0, y: 0 });
+  const [targetCoords, setTargetCoords] = useState({ x: 0, y: 0 });
   // const [coords, setCoords] = useState(null);
 
   // const image = document.getElementById("target-image");
@@ -75,6 +84,104 @@ export default function App() {
     };
   }, []);
 
+    function handleTarget() {
+      // setShowModal(false);
+      setShowTarget({
+        show: true,
+        // type: null,
+        heading: "Who is that?",
+        // message: ""
+      });
+    }
+
+  useEffect(() => {
+    const image = document.getElementById("target-image");
+    // const handleWindowMouseMove = (event) => {
+    const handleImageMouseClick = (event) => {
+      handleTarget()
+      // const imageTargetCoords = event.target;
+
+      // Get the image's position and size relative to the viewport
+      // const rect = imageTargetCoords.getBoundingClientRect();
+
+      // Calculate click coordinates relative to the image's top-left corner
+      // const displayedX = event.clientX - rect.left;
+      // const displayedY = event.clientY - rect.top;
+      // const displayedX = event.clientX;
+      // const displayedY = event.clientY;
+
+      const actualScreenX = event.clientX;
+      const actualScreenY = event.clientY;
+      
+      // Get original image dimensions (from the image file)
+      // const originalWidth = image.naturalWidth; // 3000
+      // const originalHeight = image.naturalHeight; // 4500
+
+      // Get displayed image dimensions (on-screen size)
+      // const displayedWidth = image.offsetWidth; 
+      // const displayedHeight = image.offsetHeight; 
+
+      // Calculate scaling factors (original / displayed), the multiplier...
+      // const scaleX = originalWidth / displayedWidth;
+      // const scaleY = originalHeight / displayedHeight;
+
+      // Convert displayed coordinates to original image coordinates
+      // const originalX = displayedX * scaleX;
+      // const originalY = displayedY * scaleY;
+
+      setTargetCoords({
+        // x: event.clientX,
+        // y: event.clientY,
+        // x: displayedX,
+        // y: displayedY,
+        // x: originalX,
+        // y: originalY,
+        // x: `x: ${originalX.toFixed(2)}`,
+        // y: `y: ${originalY.toFixed(2)}`
+        // x: originalX,
+        // y: originalY
+        x: actualScreenX,
+        y: actualScreenY
+      });
+
+        // console.log("event.target", event.target)
+
+        // console.log("event.clientX", event.clientX)
+        // console.log("rect.left", rect.left);
+        // console.log("event.clientY", event.clientY);
+        // console.log("rect.top", rect.top);
+
+        // console.log("displayedX: ", displayedX);
+        // console.log("displayedY: ", displayedY);
+
+        // console.log("originalWidth: ", originalWidth);
+        // console.log("originalHeight: ", originalHeight);
+
+        // console.log("displayedWidth: ", displayedWidth);
+        // console.log("displayedHeight: ", displayedHeight);
+
+        // console.log("scaleX: ", scaleX);
+        // console.log("scaleY: ", scaleY);
+        
+        // console.log("originalX: ", originalX);
+        // console.log("originalY: ", originalY);
+
+        console.log("actualScreenX: ", actualScreenX);
+        console.log("actualScreenY: ", actualScreenY);
+    };
+
+    // const target = document.querySelector(".target");
+    // target.
+
+    // window.addEventListener("mousemove", handleWindowMouseMove);
+    image.addEventListener("click", handleImageMouseClick);
+
+    return () => {
+      // window.removeEventListener("mousemove", handleWindowMouseMove);
+      image.removeEventListener("click", handleImageMouseClick);
+    };
+  }, []);
+
   function handleStartButton() {
     // setShowModal(false);
     setShowModal({
@@ -105,15 +212,28 @@ export default function App() {
     });
   }
 
-  function handleCloseModal() {
+  function handleClose() {
     // setShowModal(false);
     setShowModal({
       show: false,
-      // type: null,
       heading: "",
-      // message: ""
+    });
+    setShowTarget({
+      show: false,
+      heading: "",
     });
   }
+
+  // function handleTarget() {
+  //   // setShowModal(false);
+  //   setShowTarget({
+  //     show: true,
+  //     // type: null,
+  //     heading: "Who is that?",
+  //     // message: ""
+  //   });
+  // }
+
 
   return (
     <>
@@ -140,7 +260,18 @@ export default function App() {
           heading={showModal.heading}
           // message={showModal.message}
           // onReset={handleResetGame}
-          onClose={handleCloseModal}
+          onClose={handleClose}
+        />
+      )}
+      {showTarget.show && (
+        <Target
+          // type={showModal.type}
+          heading={showTarget.heading}
+          // message={showModal.message}
+          // onReset={handleResetGame}
+          onClose={handleClose}
+          x={targetCoords.x}
+          y={targetCoords.y}
         />
       )}
     </>
