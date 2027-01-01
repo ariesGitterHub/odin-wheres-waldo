@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { use, useState } from "react";
 import { useEffect } from "react";
 
 import "./App.css";
@@ -30,11 +30,18 @@ export default function App() {
   });
 
   const [coords, setCoords] = useState({ x: 0, y: 0 });
+  const [targetReticle, setTargetReticle] = useState({ x: null, y: null });
+  
+  // const [showTargetReticle, setShowTargetReticle] = useState({
+  //     show: false,
+  //   });
+
   const [targetCoords, setTargetCoords] = useState({ x: 0, y: 0 });
   // const [coords, setCoords] = useState(null);
 
   // const image = document.getElementById("target-image");
 
+  // The useEffect below derives the coordinates at any screen size
   useEffect(() => {
     const image = document.getElementById("target-image");
     // const handleWindowMouseMove = (event) => {
@@ -84,6 +91,78 @@ export default function App() {
     };
   }, []);
 
+    // function handleShowTargetReticle() {
+    //   // setShowModal(false);
+    //   setShowTargetReticle({
+    //     show: true,
+    //     // type: null,
+    //     // heading: "Who is that?",
+    //     // message: ""
+    //   });
+    // }
+
+    // The useEffect below manages the target reticle over the #target-image
+    useEffect(() => {
+      const image = document.getElementById("target-image");
+
+      const handleImageMouseMove = (event) => {
+        // handleShowTargetReticle()
+        const actualScreenX2 = event.clientX;
+        const actualScreenY2 = event.clientY;
+
+        setTargetReticle({
+          x: actualScreenX2,
+          y: actualScreenY2,
+        });
+
+           console.log("actualScreenX2: ", actualScreenX2);
+           console.log("actualScreenY2: ", actualScreenY2);
+
+      };
+        // window.addEventListener("mousemove", handleWindowMouseMove);
+        image.addEventListener("mousemove", handleImageMouseMove);
+        // image.addEventListener("click", handleImageMouseMove);
+        // window.addEventListener("click", handleImageMouseMove);
+
+        return () => {
+          // window.removeEventListener("mousemove", handleWindowMouseMove);
+          image.removeEventListener("mousemove", handleImageMouseMove);
+          // image.removeEventListener("click", handleImageMouseMove);
+          // window.removeEventListener("click", handleImageMouseMove);
+        };
+  
+    }, [])
+
+    function TargetReticle(x, y) {
+      const positionables = {
+        // position: "fixed",
+        left: `${x}px`,
+        top: `${y}px`,
+      };
+      return (
+        <div
+          className="target-reticle"
+          style={positionables}
+          aria-hidden="true"
+        />
+      );
+    }
+    // function TargetReticle(x, y) {
+    //   const positionables = {
+    //     // position: "fixed",
+    //     left: `${x}px`,
+    //     top: `${y}px`,
+    //   };
+
+    //   return (
+    //     <div
+    //       className="target-reticle"
+    //       style={positionables}
+    //       aria-hidden="true"
+    //     >HI!</div>
+    //   );
+    // }
+
     function handleTarget() {
       // setShowModal(false);
       setShowTarget({
@@ -94,9 +173,11 @@ export default function App() {
       });
     }
 
+    // The useEffect below pinpoints where the target modal pops up in the viewport
   useEffect(() => {
     const image = document.getElementById("target-image");
     // const handleWindowMouseMove = (event) => {
+    
     const handleImageMouseClick = (event) => {
       handleTarget()
       // const imageTargetCoords = event.target;
@@ -252,7 +333,16 @@ export default function App() {
           </b>
         </p>
       </div> */}
-      <GameBoard />
+
+      <TargetReticle 
+        x={targetReticle.x} 
+        y={targetReticle.y} 
+      />
+
+      <GameBoard
+        // x={targetReticle.x}
+        // y={targetReticle.y}
+      />
       <Footer />
       {showModal.show && (
         <Modal

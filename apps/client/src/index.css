@@ -125,7 +125,7 @@ button:active {
 
 /* Modal and Target*/
 
-.crosshairs {
+/* .crosshairs {
   height: 2rem;
   width: 2rem;
   display: flex;
@@ -136,6 +136,28 @@ button:active {
   color: var(--red);
   background-color: var(--gold-trans);
 
+} */
+
+#target-image {
+  /* cursor: none; */
+  cursor: url("assets/reticle.svg"), auto;
+  /* cursor: url("assets/reticle.svg") 8 8, auto; */
+  /* cursor: url("assets/reticle.svg") 100 100, auto; */
+  /* cursor:crosshair; */
+}
+
+.target-reticle {
+  position: fixed;
+  /* width: 32px;
+  height: 32px; */
+  width: 250px;
+  height: 250px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  color: red;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
 }
 
 .modal-overlay
